@@ -19,15 +19,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #msg{position:fixed;z-index:3;left:24px;right:24px;top:calc(28px + env(safe-area-inset-top));text-align:center;font-size:19px;font-style:italic;text-shadow:0 1px 6px #000,0 0 2px #000}
 .plain{position:fixed;inset:0}
 #album{background:none;border:0;text-decoration:underline;font-size:17px;opacity:.85;padding:12px}
-#bar{position:fixed;z-index:3;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(88vw,320px);box-sizing:border-box;padding:0 12px 2px;border-radius:22px;background:#0d1914d9;border:1px solid #d8b35a80;touch-action:none}
-#line{display:flex;gap:3px;padding:11px 4px 7px;cursor:pointer}#line i{flex:1;height:4px;border-radius:2px;background:#efe6cf40;overflow:hidden;pointer-events:none}#line b{display:block;height:100%;width:0;background:#d8b35a}
+#bar{position:fixed;z-index:3;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,340px);box-sizing:border-box;padding:0 12px 2px;border-radius:22px;background:#0d1914d9;border:1px solid #d8b35a80;touch-action:none}
+#line{display:flex;touch-action:none;gap:3px;padding:11px 4px 7px;cursor:pointer}#line i{flex:1;height:4px;border-radius:2px;background:#efe6cf40;overflow:hidden;pointer-events:none}#line b{display:block;height:100%;width:0;background:#d8b35a}
 #keys{display:flex;justify-content:space-around}
 #snd[data-i=on] .x,#snd[data-i=off] .w{display:none}
-#bar button{width:60px;height:38px;border:0;background:none;padding:0;display:grid;place-items:center}
+#bar button{width:70px;height:50px;border:0;background:none;padding:0;display:grid;place-items:center}
 #bar button:disabled{opacity:.25}
-#bar svg{width:22px;height:22px;fill:none;stroke:#efe6cf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar svg{width:26px;height:26px;fill:none;stroke:#efe6cf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mid svg{display:none}#mid[data-i=pause] .pause,#mid[data-i=play] .play,#mid[data-i=again] .again{display:block}
-@media (min-aspect-ratio:1/1){#bar{display:flex;align-items:center;gap:10px;width:min(80vw,460px);padding:0 16px 0 6px;border-radius:24px}#bar[hidden]{display:none}#line{flex:1;order:2;padding:17px 0}#keys{order:1}#bar button{width:44px;height:38px}}
+@media (min-aspect-ratio:1/1){#bar{display:flex;align-items:center;gap:10px;width:min(80vw,460px);padding:0 16px 0 6px;border-radius:24px}#bar[hidden]{display:none}#line{flex:1;order:2;padding:17px 0}#keys{order:1}#bar button{width:52px;height:46px}}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button id="next" aria-label="Следующий снимок"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div></div>
 <button id="plain" hidden>Показать без камеры</button>
-<script src="photos.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="photos.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
