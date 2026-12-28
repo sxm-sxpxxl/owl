@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Волшебное зеркало</title>
+<style>
+[hidden]{display:none!important}
+html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;margin:0;height:100%;background:#12221b;color:#efe6cf;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#ar{position:fixed;inset:0;overflow:hidden;z-index:0}
+#start{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;background:radial-gradient(circle at 50% 35%,#24483a,#0d1914 75%)}
+h1{font-weight:400;font-size:34px;margin:0}p{margin:0;font-size:18px;line-height:1.45;max-width:320px;font-style:italic;opacity:.9}
+button{font:inherit;color:inherit;cursor:pointer}
+#go{margin-top:12px;font-size:21px;padding:16px 34px;border-radius:40px;border:1px solid #d8b35a;background:#0b6b4c}
+#plain{background:none;border:0;text-decoration:underline;font-size:15px;opacity:.75;padding:12px}
+#plain{position:fixed;z-index:3;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 4px #000}
+#msg{position:fixed;z-index:3;left:24px;right:24px;top:calc(28px + env(safe-area-inset-top));text-align:center;font-size:19px;font-style:italic;text-shadow:0 1px 6px #000,0 0 2px #000}
+.plain{position:fixed;inset:0}
+#album{background:none;border:0;text-decoration:underline;font-size:17px;opacity:.85;padding:12px}
+#bar{position:fixed;z-index:3;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(86vw,340px);box-sizing:border-box;padding:4px 14px 6px;border-radius:26px;background:#0d1914d9;border:1px solid #d8b35a99;touch-action:none}
+#line{display:flex;gap:4px;padding:13px 0 9px;cursor:pointer}#line i{flex:1;height:4px;border-radius:2px;background:#efe6cf40;overflow:hidden;pointer-events:none}#line b{display:block;height:100%;width:0;background:#d8b35a}
+#keys{display:flex;justify-content:space-around}
+#snd[data-i=on] .x,#snd[data-i=off] .w{display:none}
+#bar button{width:64px;height:46px;border:0;background:none;padding:0;display:grid;place-items:center}
+#bar button:disabled{opacity:.25}
+#bar svg{width:26px;height:26px;fill:none;stroke:#efe6cf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mid svg{display:none}#mid[data-i=pause] .pause,#mid[data-i=play] .play,#mid[data-i=again] .again{display:block}
+</style>
+</head>
+<body>
+<div id="ar"></div>
+<div id="start">
+  <h1>Волшебное зеркало</h1>
+  <p>Положите газету перед собой, коснитесь кнопки и разрешите зеркалу смотреть. Со звуком волшебнее.</p>
+  <button id="go">Пробудить</button>
+  <button id="album" hidden>Посмотреть без газеты</button>
+</div>
+<div id="msg" hidden></div>
+<div id="bar" hidden>
+  <div id="line"></div><div id="keys">
+  <button id="snd" data-i="on" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <button id="back" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="mid"><svg class="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.5h4.5"/></svg></button>
+  <button id="next" aria-label="Следующий снимок"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div></div>
+<button id="plain" hidden>Показать без камеры</button>
+<script src="photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
